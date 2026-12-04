@@ -1,7 +1,8 @@
 # Account takeover at GeoTech: write-up
 
 Verdict table for all 21 transactions: [Appendix A](docs/appendix_verdicts.md).
-Code output: `outputs/`. Assumptions are marked **[A]**.
+Code output: `outputs/`. Assumptions are marked **[A]**. How I used AI tools, and where I
+disagreed with them: see the end of the [README](README.md#how-i-used-ai-tools).
 
 ## Part 1: Read the evidence
 

@@ -47,9 +47,15 @@ The scripts print their tables and also save them to `outputs/`. To test a new t
 ## How I used AI tools
 
 I used Claude Code, an AI coding assistant, to set up the repo, draft the Python and SQL, draft the
-tests and the write-up, and run the IP ownership lookups. I checked every verdict against the script
-output. The first version of the Part 2 replay mapped rule results by row position instead of
-transaction id, which gave wrong flags. The output didn't match the data, so it was fixed and a test was
-added.
+tests and the write-up, and run the IP ownership lookups. I checked every verdict myself against the
+script output and changed some of them, for example Minh #15 from "can't tell" to legit.
 
-**Where I disagreed:** _TODO (write in your own words): one place where you disagreed with the AI and why._
+**Where I disagreed:** the first version of the Part 2 replay looked right but its numbers were wrong.
+The code mapped rule results by row position instead of transaction id. Because the rules sort the data
+internally, the flags shifted onto other rows. For example, Minh #14 and Lan #16 were marked as "device
+used on another account", although both were on their own usual phones. The script ran with no error,
+so the output looked fine. I only noticed because I compared the flags with what I knew from Part 1: a
+customer's own phone cannot be a shared device. It was fixed to map by `tx_id`. A test now pins the
+expected result (`test_on_case_data_flags_lan_before_the_big_purchase`: only #8 and #17–#20). To me this
+is the clearest example of AI code that runs but produces wrong data. It is also why I check output
+against the data, not just against "no errors".
