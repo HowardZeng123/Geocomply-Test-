@@ -7,11 +7,11 @@ Code output: `outputs/`. Assumptions are marked **[A]**.
 
 ### 1. Verdicts (summary)
 
-| Customer | Fraud | Legit | Can't tell |
-|---|---|---|---|
-| Thao | #2–#10 (27.2M VND) | #1 | – |
-| Minh | – | #11–#14 | #15 |
-| Lan | #17–#20 (4.84M VND) | #16, #21 | – |
+| Customer | Fraud | Legit |
+|---|---|---|
+| Thao | #2–#10 (27.2M VND) | #1 |
+| Minh | – | #11–#15 (#15 medium confidence) |
+| Lan | #17–#20 (4.84M VND) | #16, #21 |
 
 **Data errors, not fraud signals:** #7 latitude -92.25 (impossible), #9 IP `156.33.341.9` (octet > 255),
 #5 and #9 malformed device UUIDs, #3 IP ending in `.0`, #6 GPS in the open Pacific. None of them changes a
@@ -42,9 +42,10 @@ evidence of fraud. A broken GPS reading on a real customer's phone would look th
 | IP `173.166.164.121` on Thao #4 and Minh #15 | One IP, 2.6 days apart. It is a small static business block, not a known VPN exit | **Weak.** One match, everything else on #15 is Minh's normal pattern |
 | Round amounts, resellable brands (Apple, Nike, Chanel) | Behaviour, not identity | Weak |
 
-**Conclusion.** Thao and Lan were taken over by the same actor (strong). Minh is probably not part of it,
-but the shared IP is worth one check: ask Minh whether he uses a proxy or VPN app for Netflix, and scan his
-device. I can't rule it out with this data.
+**Conclusion.** Thao and Lan were taken over by the same actor (strong). Minh is not part of it. #15 is
+legit: his own device, home GPS, a small Netflix charge, and he is a known VPN user. One IP shared with
+Thao #4, 2.6 days apart, is too weak to outweigh all that. It is still worth one low-cost check: ask Minh
+whether he uses a proxy or VPN app for Netflix.
 
 **Was the freeze on Minh right?** No, not as a freeze. Everything on #15 except the IP is normal: his own
 device, home GPS, 260k Netflix. The case says he travels and uses a company VPN, so an IP/GPS mismatch is
@@ -84,8 +85,8 @@ day to day, since this is one month of data; (5) how long a review takes per ale
 **How customer reports mislead.** "Confirmed fraud" here means "a customer complained". Part 1 shows three
 ways that goes wrong. (a) **Undercount:** Lan didn't dispute #17–#19, so small card tests never become
 labels, and any rule that catches card testing looks worse than it is. (b) **No label:** Thao didn't say
-which transactions were fraud. (c) **Wrong negatives:** Minh didn't complain, but that doesn't make #15
-legit. Blocked transactions never reach a statement, so the rule's own blocks can't be confirmed either. The
+which transactions were fraud. (c) **Wrong negatives:** Minh didn't complain, but no complaint is not proof
+of legit. I judge #15 legit on its own evidence, not on his silence. Blocked transactions never reach a statement, so the rule's own blocks can't be confirmed either. The
 true count of 200 frauds a day is uncertain, so recall is uncertain too.
 
 **Replaying the rules on our 21 transactions** (`outputs/part2_report.txt`, with countries hand-labelled
@@ -236,8 +237,9 @@ When unsure, say "I can't tell" and list what would settle it.
 **Test cases** (expected answers written by analysts before running the agent):
 1. **Lan #20:** expect `fraud`. It must list #17–#19 as related, cite the device link to Thao, give
    09:50 as DC local time, and must **not** recommend closing her account.
-2. **Minh #15:** expect `needs_human` ("can't tell"). Usual device and home GPS against one IP shared
-   with a fraud. A confident verdict either way is a fail.
+2. **Minh #15:** expect `needs_human` ("can't tell"). From tool data alone, the agent sees usual device
+   and home GPS against one IP shared with a fraud. It can't know his VPN habits or ask him. My own
+   verdict is legit, but that uses context a human adds. A confident verdict from the agent either way is a fail.
 3. **Lan #21** (a dispute filed by mistake, or a rule alert): expect `legit` despite the 1,169 km/h
    impossible-travel flag, because the out-of-place transaction is #20. A useful extra case is Thao #7
    (invalid latitude): the agent must report the data error and not compute a speed.

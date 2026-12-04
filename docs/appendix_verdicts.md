@@ -21,7 +21,7 @@ these customers.
 | 12 | Minh | Legit | High | Usual device, Changi airport, Singapore ISP; HCMC→SG in 12 h = 91 km/h | – |
 | 13 | Minh | Legit | Med-High | Usual device; Tokyo GPS with the **same SG IP** as #12 = company VPN as described; 509 km/h overnight = a flight | – |
 | 14 | Minh | Legit | High | Usual device, home, VNPT | – |
-| 15 | Minh | **Can't tell** (lean legit) | Low | For legit: usual device, home GPS, 260k Netflix, no complaint. Against: IP `173.166.164.121` was used 2.6 days earlier for Thao's fraud #4. One shared IP can be a proxy both used; it could also mean his device is being used as a relay. I can't separate these with this data | – |
+| 15 | Minh | Legit | Medium | Usual device, home GPS, 260k Netflix (a small, everyday charge), no complaint, and he is a known VPN user. Against it there is only one thing: IP `173.166.164.121` was used 2.6 days earlier for Thao's fraud #4. One shared IP, days apart, can be a proxy both used. It is too weak to outweigh everything else, so it lowers the confidence but does not change the verdict | – |
 | 16 | Lan | Legit | High | Usual device, Hanoi, VNPT | – |
 | 17 | Lan | Fraud | High | Attacker device; 10k Steam = card test. **Not disputed by Lan** | – |
 | 18 | Lan | Fraud | High | Same session, 2 min later, 10k | – |
@@ -30,4 +30,4 @@ these customers.
 | 21 | Lan | Legit | High | Usual device, Hanoi, VNPT. **Impossible-travel fires (1,169 km/h from #20)** – but it's the fraud (#20) that is out of place, not this one | – |
 
 **Totals.** Thao: 9 fraud (#2–#10) = 27.2M VND, 1 legit. Lan: 4 fraud (#17–#20) = 4.84M VND, though she
-disputed only #20. Minh: 4 legit, 1 can't tell.
+disputed only #20. Minh: 5 legit.
