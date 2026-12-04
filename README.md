@@ -44,6 +44,12 @@ The scripts print their tables and also save them to `outputs/`. To test a new t
 - The IP owners in `data/ip_owner_rdap.csv` come from a public RDAP lookup (rdap.org) done in 2026.
   Ownership in September 2020 may have been different, so they are supporting evidence only.
 
+## What I would do next
+- Add a session feature for card testing: several small amounts followed by a large one.
+- Cluster accounts by their repeated GPS points.
+- Watch the confident-wrong rate together with the hand-off rate, so that safety is not bought by handing
+  every case to a human.
+
 ## How I used AI tools
 
 I used Claude Code, an AI coding assistant, to set up the repo, draft the Python and SQL, draft the
