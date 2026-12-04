@@ -1,0 +1,10 @@
+ip_or_range,owner_per_rdap,country,note
+118.69.35.205,FPT Telecom (FPT-NET),VN,Vietnamese ISP
+113.161.12.40,VNPT,VN,Vietnamese ISP
+14.162.5.77,VNPT,VN,Vietnamese ISP
+103.252.200.14,MyRepublic Singapore,SG,Singapore ISP; Minh used it in Singapore (#12) AND Tokyo (#13) -> consistent with a VPN/company tunnel
+156.33.0.0/16,United States Senate (USSAA),US,Thao #2 #5 #8 #10 (+#9 if 341 is a typo) and Lan #17-20. Not a consumer ISP: odd for shoppers; could be a spoofed/relayed address
+13.32.0.0/15,Amazon CloudFront,US,CDN / hosting range - not a normal end-user address
+173.166.164.120/29,Comcast Business static block (small business),US,Thao #4 and Minh #15 share 173.166.164.121
+173.166.175.112/28,Comcast Business static block (small business),US,Thao #6
+98.136.0.0/14,Yahoo,US,hosting/corporate range
