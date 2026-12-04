@@ -1,0 +1,22 @@
+tx_id,gps_country,ip_country,how_labelled
+1,VN,VN,GPS HCMC; IP FPT
+2,VN,US,GPS Hai Phong; IP 156.33/16
+3,US,US,GPS Washington DC; IP Amazon CloudFront
+4,UA,US,GPS central Ukraine; IP Comcast Business
+5,US,US,GPS Washington DC; IP 156.33/16
+6,OCEAN,US,GPS South Pacific Ocean - no country
+7,INVALID,US,latitude -92 is impossible; IP Yahoo
+8,US,US,GPS Washington DC; IP 156.33/16
+9,VN,INVALID,GPS HCMC; IP 156.33.341.9 is not a valid IP
+10,AU,US,GPS Melbourne; IP 156.33/16
+11,VN,VN,GPS HCMC; IP VNPT
+12,SG,SG,GPS Changi airport; IP MyRepublic SG
+13,JP,SG,GPS Tokyo; IP MyRepublic SG (company VPN)
+14,VN,VN,GPS HCMC; IP VNPT
+15,VN,US,GPS HCMC; IP Comcast Business
+16,VN,VN,GPS Hanoi; IP VNPT
+17,US,US,GPS Washington DC; IP 156.33/16
+18,US,US,GPS Washington DC; IP 156.33/16
+19,US,US,GPS Washington DC; IP 156.33/16
+20,US,US,GPS Washington DC; IP 156.33/16
+21,VN,VN,GPS Hanoi; IP VNPT

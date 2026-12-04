@@ -1,0 +1,36 @@
+== Rule metrics with 300 reviews/day ==
+                            A       B
+flagged               1500.00  250.00
+true_pos               150.00   90.00
+precision                0.10    0.36
+recall                   0.75    0.45
+reviewed               300.00  250.00
+fraud_caught_per_day    30.00   90.00
+effective_recall         0.15    0.45
+spare_capacity           0.00   50.00
+
+Both rules, overlap unknown: {'union_recall_min': 0.75, 'union_recall_max': 1.0, 'union_alerts_min': 1500, 'union_alerts_max': 1750}
+
+== Rules replayed on the Part 1 transactions ==
+ tx_id customer        time_gmt7  amount_vnd           vendor gps_country ip_country  rule_A  rule_B  new_device_on_other_account  ip_on_other_account
+     1     Thao 2020-09-02 18:43     1000000             Tiki          VN         VN   False   False                        False                False
+     2     Thao 2020-09-05 20:40     2000000            Apple          VN         US    True   False                        False                False
+     3     Thao 2020-09-06 05:26     3000000        Microsoft          US         US   False   False                        False                False
+     4     Thao 2020-09-10 08:06     3000000             Nike          UA         US    True   False                        False                False
+     5     Thao 2020-09-15 22:40     3000000           Amazon          US         US   False   False                        False                False
+     6     Thao 2020-09-16 21:15     3200000           Adidas       OCEAN         US    True   False                        False                False
+     7     Thao 2020-09-18 23:40     3500000           Chanel     INVALID         US    True   False                        False                False
+     8     Thao 2020-09-19 20:42     2000000           Lazada          US         US   False   False                         True                False
+     9     Thao 2020-09-20 09:58     5000000             Puma          VN    INVALID    True   False                        False                False
+    10     Thao 2020-09-25 03:56     2500000           Google          AU         US    True   False                        False                False
+    11     Minh 2020-09-03 09:10      350000             Grab          VN         VN   False   False                        False                False
+    12     Minh 2020-09-03 21:05     1800000 Changi Duty Free          SG         SG   False   False                        False                False
+    13     Minh 2020-09-04 07:30     4500000            Agoda          JP         SG    True   False                        False                False
+    14     Minh 2020-09-09 22:15      600000           Shopee          VN         VN   False   False                        False                False
+    15     Minh 2020-09-12 23:50      260000          Netflix          VN         US    True   False                        False                 True
+    16      Lan 2020-09-07 12:20       85000         Circle K          VN         VN   False   False                        False                False
+    17      Lan 2020-09-19 20:31       10000            Steam          US         US   False   False                         True                False
+    18      Lan 2020-09-19 20:33       10000            Steam          US         US   False   False                         True                False
+    19      Lan 2020-09-19 20:36       20000            Steam          US         US   False   False                         True                False
+    20      Lan 2020-09-19 20:50     4800000            Apple          US         US   False   False                         True                False
+    21      Lan 2020-09-20 08:15       55000 Highlands Coffee          VN         VN   False   False                        False                False
